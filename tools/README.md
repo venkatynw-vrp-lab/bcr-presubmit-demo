@@ -21,6 +21,17 @@ $ ./tools/calc_integrity.py ./v1.2.13.zip
 sha256-woVpUbvzDjCGGs43ZVldhroT8s8BJ52QH2xiJYxX9P8=
 ```
 
+## update_integrity.py
+
+Update the SRI hashes recorded in a module version's `source.json`.
+
+```
+$ bazel run -- //tools:update_integrity zlib
+Updating integrity of module='zlib' version='1.4' in registry='/path/to/bazel-central-registry'
+
+$ bazel run -- //tools:update_integrity zlib --version=1.4
+```
+
 ## bcr_validation.py
 
 A script to validate module information in the BCR. It is used in the BCR presubmit.
@@ -41,6 +52,19 @@ options:
                         Bypass the given step for validating modules. Supported values are: "url_stability", to bypass the URL stability check; "presubmit_yml", to bypass the
                         presubmit.yml check; "presubmit_task", to bypass the presubmit.yml tasks check; "source_repo", to bypass the source repo verification; "attestations",
                         to skip the attestations check. This flag can be repeated to skip multiple validations.
+```
+
+## toolchain_registrations.py
+
+A script that checks that a module's non-dev toolchain registrations are for toolchain types the module owns. It expands the registrations with `bazel mod show_toolchains` in a workspace whose root module depends on the module, which runs the module's extensions and repo rules. The command is available as of Bazel 9.4.0, so the script runs Bazel at `BAZEL_VERSION` through Bazelisk. The BCR presubmit runs it in a separate job for each module version. If it finds registrations for types the module doesn't own, it exits with 1. Registrations that Bazel can't analyze are reported, but don't fail the check.
+```
+usage: bazel run //tools:toolchain_registrations -- [-h] [--registry REGISTRY] --check MODULE@VERSION
+
+options:
+  -h, --help            show this help message and exit
+  --registry REGISTRY   Specify the root path of the registry (default: the current working directory).
+  --check MODULE@VERSION
+                        Check the given module version. This flag can be repeated.
 ```
 
 ## print_all_src_urls.py
@@ -111,7 +135,7 @@ This script calculates the importance of each module in the BCR based on their P
 The graph is constructed based on dependencies of the latest version of each module.
 
 ```
-usage: module_analyzer.py [-h] [--registry REGISTRY] [--top_n TOP_N] [--exclude-dev-deps] [--name-only]
+usage: module_analyzer.py [-h] [--registry REGISTRY] [--top_n TOP_N] [--exclude-dev-deps] [--name-only] [--dependents_of DEPENDENTS_OF]
 
 Select module versions matching given patterns.
 
@@ -121,12 +145,20 @@ optional arguments:
   --top_n TOP_N        Specify the top N important modules to print out (default: 50).
   --exclude-dev-deps   Exclude dev dependencies when constructing the dependency graph (default: False).
   --name-only          Only print the module names without the scores (default: False).
+  --dependents_of DEPENDENTS_OF
+                       Only print modules that directly depend on the specified module(s). Can be specified multiple times or comma-separated.
 ```
 
 You can also run with Bazel, for example:
 
 ```bash
 bazel run //tools:module_analyzer -- --top_n 10
+```
+
+To print the top 10 modules that directly depend on `protobuf`:
+
+```bash
+bazel run //tools:module_analyzer -- --top_n 10 --dependents_of protobuf
 ```
 
 ## setup_presubmit_repos.py

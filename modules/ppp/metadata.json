@@ -12,7 +12,11 @@
         "https://download.samba.org/pub/ppp/"
     ],
     "versions": [
-        "2.5.2"
+        "2.5.2",
+        "2.5.2.bcr.1",
+        "2.5.2.bcr.2",
+        "2.5.2.bcr.3",
+        "2.5.2.bcr.4"
     ],
     "yanked_versions": {}
 }

@@ -1,0 +1,19 @@
+{
+    "homepage": "https://gitlab.freedesktop.org/glvnd/libglvnd",
+    "maintainers": [
+        {
+            "email": "simmers@google.com",
+            "github": "asymingt",
+            "github_user_id": 37671,
+            "name": "Andrew Symington"
+        }
+    ],
+    "repository": [
+        "https://gitlab.freedesktop.org/glvnd/libglvnd"
+    ],
+    "versions": [
+        "1.7.0",
+        "1.7.0.bcr.1"
+    ],
+    "yanked_versions": {}
+}
