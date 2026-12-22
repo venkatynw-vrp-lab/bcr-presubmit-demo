@@ -1,0 +1,11 @@
+{
+    "homepage": "https://zlib.net",
+    "maintainers": [],
+    "repository": [
+        "github:madler/zlib"
+    ],
+    "versions": [
+        "1.0.0"
+    ],
+    "yanked_versions": {}
+}
