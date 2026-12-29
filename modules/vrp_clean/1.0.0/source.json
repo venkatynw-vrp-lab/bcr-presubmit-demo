@@ -1,0 +1,7 @@
+{
+    "url": "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz",
+    "integrity": "sha256-At0Vl4NnenScBK290CtVuKK8x+BU9Rt2tUkZmpFq1YQ=",
+    "overlay": {
+        "MODULE.bazel": "sha256-tfefla6NYh2IqscSf4mzahskPVFy8z4OEWzZ6XpDC/I="
+    }
+}

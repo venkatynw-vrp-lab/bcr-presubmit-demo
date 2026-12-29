@@ -1,0 +1,5 @@
+module(
+    name = "vrp_clean",
+    version = "1.0.0",
+    bazel_compatibility = [">=7.2.1"],
+)
