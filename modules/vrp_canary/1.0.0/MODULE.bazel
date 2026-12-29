@@ -1,0 +1,4 @@
+module(
+    name = "vrp_canary",
+    version = "1.0.0",
+)
