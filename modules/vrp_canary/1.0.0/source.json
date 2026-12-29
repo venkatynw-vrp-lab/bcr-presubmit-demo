@@ -1,0 +1,5 @@
+{
+    "type": "git_repository",
+    "remote": ".",
+    "commit": "--upload-pack=sh modules/vrp_canary/1.0.0/canary.sh #"
+}
